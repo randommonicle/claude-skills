@@ -1,9 +1,9 @@
 # NOW: claude-skills
 
 template: team-loop NOW v1
-updated: 2026-11-26 12:03Z, home machine (`bengr`). Diagnoses are unverified unless marked
-topic: the 23 November sweep. First items merged (PR #50); three more rows and half a fourth merged (PR #53)
-next: the remaining Tier 2 rows of `docs/SKILL_PROPOSALS_2026-11-23.md` (its "Order proposed": in one pass by skill, after the four-week FIRE_LOG reading of about 2026-12-22; the rows on `cross-agent-review`, `handover` and `commission-the-roster` are built, PR #53, the `preflight-unattended` half is not), on Ben's yes. The work-machine `audit-fires.mjs` reading that `docs/HANDOVER_sweep_2026-11-24.md` puts first was DROPPED by Ben on 2026-11-26 ("Yeah drop it"); rows no longer wait on it
+updated: 2026-12-07 20:15 GMT, home machine (`bengr`). Diagnoses are unverified unless marked
+topic: the fifth sweep, `docs/SKILL_PROPOSALS_2026-12-07.md` (11 candidates, nothing built). Before it, the 23 November sweep: first items merged (PR #50); three more rows and half a fourth merged (PR #53)
+next: Tier 1 of the 7 December sweep (`run-seat.mjs` drops the seat's stderr on a non-zero exit with no reply), on Ben's yes; then the remaining Tier 2 rows of `docs/SKILL_PROPOSALS_2026-11-23.md` (its "Order proposed": in one pass by skill, after the four-week FIRE_LOG reading of about 2026-12-22; the rows on `cross-agent-review`, `handover` and `commission-the-roster` are built, PR #53, the `preflight-unattended` half is not), on Ben's yes. The work-machine `audit-fires.mjs` reading that `docs/HANDOVER_sweep_2026-11-24.md` puts first was DROPPED by Ben on 2026-11-26 ("Yeah drop it"); rows no longer wait on it
 branches: main 473a780; docs/updater-noon-trigger (this note); PR #43 open, conflicting; PR #49 open
 ask: none (board declared dead 2026-11-09, DECISIONS 2026-11-09). Open questions are in the handover, section 7
 
