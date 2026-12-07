@@ -105,7 +105,9 @@ code discussion and citations only; never personal data, credentials, secrets, o
   off" never reads as "this seat had nothing to add". The note carries the CLI's own reason when
   it states one: a codex usage limit arrives as a `turn.failed` event with the reset time in it
   (observed 2026-10-02), and an agy envelope whose `status` is not `SUCCESS` is named by that
-  status.
+  status. A non-zero exit with no reply carries the seat's own stderr, one line, capped, with
+  stack frames dropped and key-shaped values redacted (since 2026-12-07; before, a seat that
+  failed through run-seat read as one that said nothing, Rimagent 2026-11-26).
   Ridden to convergence on 2026-09-15 (GPT via codex and GEMPRO via agy, three rounds, both seats
   resuming their threads; the record is `docs/REVIEW_run-seat-guards_2026-09-15.md`). What that ride
   fixed in the seat config: the seat's root must be the project so an agy seat's file reads are

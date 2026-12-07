@@ -250,6 +250,21 @@ function oneLine(text, max = 300) {
   return flat.length > max ? flat.slice(0, max) + '...' : flat;
 }
 
+// What a seat said on stderr when it exited with no reply (Rimagent 2026-11-26: the note
+// read "exited 1 with no reply" and the seat's own error was lost). Stack frames and
+// Node's version line carry nothing and would push the error past the cap. The text is
+// written to the review file, which other models read, so anything shaped like a key or
+// token (24 or more key characters with both a letter and a digit) is replaced first.
+// A path is split at its slashes, so its segments survive; a UUID (a thread or request
+// id, the most useful thing in a seat error) is left as it is.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function seatSaid(stderr) {
+  const kept = stderr.split(/\r?\n/).filter((l) => l.trim() && !/^\s+at\s/.test(l) && !/^Node\.js v\d/.test(l));
+  const redacted = kept.join(' ').replace(/[A-Za-z0-9_\-+=]{24,}/g, (t) =>
+    !UUID.test(t) && /[A-Za-z]/.test(t) && /\d/.test(t) ? '[redacted]' : t);
+  return oneLine(redacted);
+}
+
 // One message per failure mode. status and exit code are both known liars: on this
 // machine a print timeout AND a permission denial each returned status "SUCCESS" with
 // an empty response and exit code 0. An empty reply is the only honest signal that the
@@ -281,7 +296,10 @@ function classify({ res, reply, denied, cliError }) {
   if (!reply.trim()) {
     // The note appends its own full stop; drop the message's, but never a cap's "...".
     if (cliError) return { ok: false, reason: `the CLI reported a failure: ${oneLine(cliError).replace(/(?<!\.)\.$/, '')}` };
-    if (res.status !== 0 && res.status !== null) return { ok: false, reason: `the CLI exited ${res.status} with no reply` };
+    if (res.status !== 0 && res.status !== null) {
+      const said = seatSaid(res.stderr);
+      return { ok: false, reason: `the CLI exited ${res.status} with no reply${said ? `: ${said.replace(/(?<!\.)\.$/, '')}` : ''}` };
+    }
     return { ok: false, reason: 'the seat returned an empty reply' };
   }
   if (res.status !== 0) return { ok: false, reason: `the CLI exited ${res.status}` };

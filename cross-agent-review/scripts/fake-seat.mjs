@@ -130,8 +130,9 @@ process.stdin.on('end', () => {
       emit({ type: 'turn.completed', usage });
       process.exit(0);
 
+    // FAKE_SEAT_STDERR replaces the message, so a test can send hostile text down stderr.
     case 'crash':
-      process.stderr.write('internal error: model provider unavailable\n');
+      process.stderr.write(process.env.FAKE_SEAT_STDERR ?? 'internal error: model provider unavailable\n');
       process.exit(3);
 
     // Observed on GPT, 2026-10-03, in both rounds of two reviews: told that the header and
