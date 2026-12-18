@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PostToolUse hook, matcher: Bash|PowerShell. After a `git commit`, reads the commit that landed
+// PostToolUse hook, matcher: Bash|PowerShell|mcp__terminal__run_in_terminal. After a `git commit`, reads the commit that landed
 // and compares the time stamps it added to record files with the clock the commit itself carries.
 // A stamp later than its own commit cannot have been read from a clock: it was typed ahead of the
 // write, as a forecast. The class recurred four times between 27 October and 15 November 2026

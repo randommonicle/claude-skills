@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse hook, matcher: Bash|PowerShell. Denies a process kill whose target set is
+// PreToolUse hook, matcher: Bash|PowerShell|mcp__terminal__run_in_terminal. Denies a process kill whose target set is
 // chosen by NAME or PATTERN rather than by PID, because on this machine several Claude
 // sessions run at once and a pattern reaches processes that are not the agent's own.
 //
@@ -401,7 +401,8 @@ process.stdin.on('end', () => {
   try {
     const evt = JSON.parse(raw);
     const cmd = evt.tool_input?.command;
-    const hit = typeof cmd === 'string' && cmd ? analyse(cmd, evt.tool_name === 'PowerShell', 0) : null;
+    const ps = evt.tool_name === 'PowerShell' || (evt.tool_name === 'mcp__terminal__run_in_terminal' && process.platform === 'win32');
+    const hit = typeof cmd === 'string' && cmd ? analyse(cmd, ps, 0) : null;
     if (hit) {
       process.stdout.write(
         JSON.stringify({

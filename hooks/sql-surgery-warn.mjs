@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse hook, matcher: Bash. Mechanises live-data-surgery at the moment of
+// PreToolUse hook, matcher: Bash|PowerShell|mcp__terminal__run_in_terminal. Mechanises live-data-surgery at the moment of
 // authorisation: a shell command that would EXECUTE destructive SQL is logged and
 // then handed back as permissionDecision "ask", carrying the matched statement, the
 // protocol in one line, and the target script's own header comments.

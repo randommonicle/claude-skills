@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse hook, matcher: Bash. tool-layer-bytes, mechanised at the moment a shell command is
+// PreToolUse hook, matcher: Bash|PowerShell|mcp__terminal__run_in_terminal. tool-layer-bytes, mechanised at the moment a shell command is
 // about to carry text through a layer that rewrites it. The class recurred twelve times in four
 // repositories between August and October 2026 (docs/SKILL_PROPOSALS_2026-10-22.md, Tier 1 item
 // 1) while the only control was a machine memory, which by passive income L-084's own account
