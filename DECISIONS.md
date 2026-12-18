@@ -5,6 +5,21 @@ the git history. Newest first. Lessons live in LESSONS_LEARNED.md; this file
 records choices, with enough of the why that a later session does not
 relitigate them.
 
+## 2026-12-18 No skill named `verify` yet, despite Anthropic now recommending one
+
+Ben, on the TLDR review's recommendation 6: "Keep the rule". A personal or project skill named
+`verify` or `simplify` is run by Claude Code before each commit, docs and test changes
+excepted (Claude Code 2.1.286 or later; the skills docs were unchanged when read on
+2026-12-18). An Anthropic post of 16 December now actively recommends writing one.
+
+- **Decided:** no `verify` skill in this library or in any project until its recipe is fast
+  and reliable, the rule recorded in the Unslop handover of 2026-11-19 (section 11).
+- **Why:** it changes commit behaviour on every repository that loads it, and a slow or flaky
+  recipe makes every commit pay for it. The library already carries the run-the-change norm as
+  `verify-the-effect` and `one-real-ride`, invoked at the moment they apply.
+- **What reopens it:** a project with a recipe measured fast and reliable, proposed one
+  repository at a time.
+
 ## 2026-11-24 The 23 November sweep: the first items built, and why the skills were not loading
 
 Ben, on the sweep's proposals: "Go ahead and build", in answer to a question naming the two priority
