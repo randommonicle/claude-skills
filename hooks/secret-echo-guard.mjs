@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse hook, matcher: Bash|PowerShell, plus Read for secret files. Mechanises
+// PreToolUse hook, matcher: Bash|PowerShell|mcp__terminal__run_in_terminal, plus Read for secret files. Mechanises
 // secrets-in-output at the one moment it can be mechanised: a command whose OUTPUT
 // would carry a secret value is denied before it runs, and the reason hands the model
 // the safe form (presence and length, names not values, keys not lines).
@@ -715,7 +715,7 @@ process.stdin.on('end', () => {
     if (tool === 'Read') hit = readLeak(evt.tool_input?.file_path ?? '');
     else {
       const cmd = String(evt.tool_input?.command ?? '');
-      if (cmd) hit = analyse(cmd, tool === 'PowerShell');
+      if (cmd) hit = analyse(cmd, tool === 'PowerShell' || (tool === 'mcp__terminal__run_in_terminal' && process.platform === 'win32'));
     }
     if (hit) {
       process.stdout.write(

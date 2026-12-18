@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// PreToolUse hook, matcher: Bash|PowerShell. Mechanical enforcement of confirm-before-push:
+// PreToolUse hook, matcher: Bash|PowerShell|mcp__terminal__run_in_terminal. Mechanical enforcement of confirm-before-push:
 // any push, PR merge, or remote branch deletion gets permissionDecision "ask",
 // forcing the per-action prompt. NOTE: "ask" does NOT hold in bypassPermissions;
 // see the 2026-09-17 SECOND finding below for the measurement and for the lease
