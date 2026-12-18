@@ -1760,3 +1760,39 @@ skill, on one instance.
 
 **class:** a correct transformation applied to the one region of a document where correctness
 means leaving it alone, so the output is wrong in the way least likely to be checked.
+
+## 49. The command gates named the shell tools, and a third shell tool walked past them
+
+**What happened.** Every command gate in `hooks.json`, `HOOKS.md` and the live
+`settings.json` matched `Bash|PowerShell`. The desktop app also offers
+`mcp__terminal__run_in_terminal`, which types a command into the user's own Terminal-panel
+shell and carries it in the same `tool_input.command`. No gate matched it, so a `git push`,
+a secret print or a kill by name sent that way met no hook. The gap was found on 2026-12-18
+by the TLDR review, reading the matchers against a red-team write-up, not by an incident.
+`HOOKS.md` already recorded the same failure once, for PowerShell: "a `Bash`-only matcher
+lets a `git push` run through that tool walk past the push gate". That fix added one name to
+the list and kept it a list.
+
+Two gates also choose their quoting rules by tool name. Read as Bash on Windows,
+`Write-Output "c:\temp\"; taskkill /IM node.exe /F` was allowed by `kill-guard`, so widening
+the matcher alone would have left a hole in the gate it reached.
+
+**verified**: the matchers in all three configs; the two `tool_name === 'PowerShell'`
+branches; the kill-guard case above, allowed under the Bash reading and denied under the
+PowerShell one; after PR 59 (`9edef5b`) and the live settings change, a ride in the running
+session in which `secret-echo-guard` denied `echo $env:RIDE_PROBE_TOKEN` sent through the
+terminal tool.
+
+**The lesson.** A gate scoped by a list of tool names covers the tools that existed when the
+list was written. Every harness release can add a tool that executes commands, and nothing
+announces it to the gate. The list is the set, and the set is enumerated from the harness's
+tool catalogue each time it changes, not from the incident that last widened it.
+`terminal-tool.test.mjs` now fails if a command matcher drops one of the three names; it
+cannot know about a fourth.
+
+**skill that should have prevented this:** `enumerate-the-set` (name the set, list it from
+its source, decide every member). The set here was "tools that run a shell command", and its
+source is the session's tool list, which nobody re-read when the Terminal panel arrived.
+
+**class:** a guard keyed on an allowlist of names, silently missing a member added after the
+list was written.

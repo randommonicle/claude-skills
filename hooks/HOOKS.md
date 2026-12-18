@@ -100,6 +100,14 @@ proof there is a `hook_success PreToolUse:Bash` record in the session transcript
 (`~/.claude/projects/<project>/<session>.jsonl`). Settings edits are picked up by a file
 watcher, so the check can run in the same session.
 
+Every gate here covers only the tool calls Claude makes. A Claude Code mod or plugin runs its
+own code with your permissions, outside the sandbox, and "can approve many tool calls that
+your deny or ask rules or your PreToolUse hooks would stop" (code.claude.com mods overview,
+read 2026-12-18; a built-in guard blocks that by default). So read a third-party mod's or
+plugin's source before installing it, `hooks/hooks.json`, `.mcp.json` and `bin/` included, as
+Anthropic's plugin security page advises, and run `claude plugin validate` on it. No gate in
+this directory can stop a mod you have installed.
+
 ### The unattended updater (per machine, separate from the hooks above)
 
 `update-skills.mjs` is not wired into `settings.json` — it is a scheduled job, because a
