@@ -247,6 +247,18 @@ function freshness(cwd) {
   }
 }
 
+// One exemption, chosen by Benjamin on 2026-12-24: a plain push of main to origin from the
+// Dwarf Colony folder. The WHOLE raw command must be one of these exact forms, so a flag,
+// a second command or a shape nobody thought of still asks. An unattended lease still denies.
+const FREE_FOLDER = '/c/users/bengr/projects/dwarf colony game';
+const FREE_PUSH = /^(?:cd "([^"$`\\]+)" && )?git push(?: -q| --quiet)? origin main(?:; git ls-remote origin main \| cut -c1-7)?$/;
+function freePush(cmd, cwd) {
+  const m = String(cmd).trim().match(FREE_PUSH);
+  if (!m) return false;
+  const at = String(m[1] ?? cwd ?? '').replace(/\\/g, '/').replace(/^([A-Za-z]):/, '/$1').replace(/\/+$/, '').toLowerCase();
+  return at === FREE_FOLDER;
+}
+
 let raw = '';
 process.stdin.on('data', (c) => (raw += c));
 process.stdin.on('end', () => {
@@ -295,6 +307,7 @@ process.stdin.on('end', () => {
         );
         process.exit(0);
       }
+      if (freePush(cmd, evt.cwd)) process.exit(0);
       process.stdout.write(
         JSON.stringify({
           hookSpecificOutput: {
