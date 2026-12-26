@@ -319,13 +319,16 @@ being wrong. If a hook seems to do nothing, check its prerequisite first.
 
 None of this is obvious once it is running, and the first item can interrupt you.
 
-- **Thirteen hook scripts are wired**, listed in [hooks/HOOKS.md](hooks/HOOKS.md).
+- **Fourteen hook scripts are wired**, listed in [hooks/HOOKS.md](hooks/HOOKS.md).
   - Two ask before acting. `push-gate` stops `git push`, `gh pr merge` and remote branch deletion
     for your confirmation. `sql-surgery-warn` does the same for destructive SQL. If you do not
     want a prompt on every push, skip the plugin and take the skills only.
   - Two refuse outright. `secret-echo-guard` blocks a command that would print a secret value.
     `kill-guard` blocks killing a process by name or pattern, such as `pkill` or
     `Stop-Process -Name`. Killing by process ID still works.
+  - One does either. `delete-guard` stops a wildcard, recursive or folder delete that lands outside
+    the project folder. It asks where you can answer, and refuses in bypass-permissions and
+    don't-ask modes and during an unattended run, where nobody would see the question.
   - The rest only warn or report.
 - **At the start of every session, a hook runs `git fetch` and `gh pr list`** in your repo and
   passes the result to Claude. That is network activity on your own credentials, with no prompt.
