@@ -73,6 +73,7 @@ const GATES = [
   ['sql-surgery-warn.mjs', 'psql "$DB" -c "DELETE FROM demands"', 'ask'],
   ['secret-echo-guard.mjs', 'Write-Output $env:GITHUB_TOKEN', 'deny'],
   ['kill-guard.mjs', 'Stop-Process -Name node', 'deny'],
+  ['delete-guard.mjs', 'rm -r "$SOMEWHERE"', 'ask'],
   ['byte-layer-warn.mjs', "sed -i 's/a/b/' NOTES.md", 'warn'],
 ];
 const env = { SURGERY_LOG_PATH: join(scratch, 'SURGERY_LOG.jsonl') };
@@ -91,6 +92,8 @@ const DIALECT = [
   // PowerShell: the string ends at the second quote, so taskkill runs. POSIX: \" escapes it
   // and the kill is text. Under Bash reading on Windows this kill would pass.
   ['kill-guard.mjs', `Write-Output "c:${BS}temp${BS}"; taskkill /IM node.exe /F`],
+  // The same quoting: PowerShell runs the delete, POSIX reads it as text.
+  ['delete-guard.mjs', `Write-Output "c:${BS}temp${BS}"; Remove-Item $where -Recurse #"`],
   // PowerShell: backtick-dollar is a literal $, nothing is printed. POSIX: a print of the var.
   ['secret-echo-guard.mjs', `echo "${BT}$GITHUB_TOKEN"`],
 ];

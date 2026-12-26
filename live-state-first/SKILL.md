@@ -78,3 +78,7 @@ stale document. Evidence: PropOS LESSONS_LEARNED Sessions 9, 11, 12, 22, 41, 52,
   answered by who spoke last. (Commonhold L-054, 2026-09-12, and its recurrence L-163,
   2026-11-11: a reply under our envoy's comment missed by four daily watch runs and one agent
   run, all of which read the tail.)
+
+## Addition (2026-11-08)
+
+- **One document, two editable surfaces: probe both, by content.** When a record exists as both a local file and a hosted doc (a Claude Doc, Google Doc or artifact), either one can be edited from somewhere else. At session start, compare the hosted copy's revision or latest dated entry with the local file. A gallery or listing date ("updated 26 Oct") does not track content edits, so it proves nothing. A "sync the doc" step is done only when a read-back shows the new revision. A closing message saying it was skipped does not count, and the next session must re-check it. (Terran Republic LESSONS_LEARNED 2026-11-08: the bible forked for ten days.)
