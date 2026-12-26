@@ -223,6 +223,12 @@ jobs:
             echo "::endgroup::"
           done
           exit $failed
+      # The delete guard again, for the cases only Windows has (drive paths, cmd, junctions).
+      # Its other cases run on Linux, so it cannot carry the marker, which means "skips itself
+      # off win32".
+      - name: the delete-guard suite's win32 cases
+        if: always()
+        run: node hooks/delete-guard.test.mjs
       # The transport suite again, for its one win32-only case: a seat command found on
       # PATH where an npm install left `codex`, `codex.cmd` and `codex.ps1` side by side.
       # Off win32 that case prints SKIP, so without this step it would run only by hand,
