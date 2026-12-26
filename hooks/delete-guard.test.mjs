@@ -204,7 +204,7 @@ stop('cmd from PowerShell', 'cmd /c "rd /s /q %TEMP%\\shared"', WINPS);
 stop('backslash path', `Remove-Item '${TEMP}\\shared' -Recurse`, WINPS);
 stop('\\\\?\\ path', `Remove-Item -LiteralPath '\\\\?\\${TEMP}\\shared' -Recurse`, WINPS);
 stop('registry', 'Remove-Item HKCU:\\Software\\Thing -Recurse', WINPS);
-stop('Terminal panel, relative path, folder unknown', 'Remove-Item r*.txt', { tool: TERM });
+stop('Terminal panel, relative path, folder unknown', WIN ? 'Remove-Item r*.txt' : 'rm r*.txt', { tool: TERM });
 stop('Terminal panel, full path', WIN ? 'Remove-Item "$env:TEMP\\r*.txt"' : `rm ${T}/r*.txt`, { tool: TERM });
 
 // ---- pass: inside the project, or the session's own

@@ -1470,7 +1470,9 @@ export function createdIn(lines, p, temp) {
   const leaf = baseOf(p);
   // "scratchpad" or "node_modules" is everybody's; "steam-check-2" is somebody's in particular.
   const telling = leaf.length >= 8 && /[\d.-]/.test(leaf);
-  const tidy = (s) => fold(slash(s.replace(/\$\{?(?:env:)?(?:TEMP|TMP|TMPDIR)\b\}?|%TE?MP%/gi, () => temp)).replace(/\/+/g, '/').replace(/(^|[\s"'=(])\/tmp(?=\/)/g, `$1${slash(temp)}`).replace(/(^|[\s"'=(])\/([a-z])\//gi, '$1$2:/'));
+  // In Git Bash /tmp is the Temp folder and /c/ is a drive. Elsewhere both are plain paths.
+  const native = (s) => (WIN ? s.replace(/(^|[\s"'=(])\/tmp(?=\/)/g, `$1${slash(temp)}`).replace(/(^|[\s"'=(])\/([a-z])\//gi, '$1$2:/') : s);
+  const tidy = (s) => fold(native(slash(s.replace(/\$\{?(?:env:)?(?:TEMP|TMP|TMPDIR)\b\}?|%TE?MP%/gi, () => temp)).replace(/\/+/g, '/')));
   const edge = (s, needle) => {
     for (let k = s.indexOf(needle); k !== -1; k = s.indexOf(needle, k + 1)) {
       if (!/[\w.-]/.test(s[k - 1] ?? ' ') && !/[\w.-]/.test(s[k + needle.length] ?? ' ')) return true;
