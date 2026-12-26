@@ -44,3 +44,7 @@ ICC LESSONS_LEARNED L-009 with both addenda; this repo's LESSONS_LEARNED lesson 
 ## Additions from the misses-log sweep (2026-10-22)
 
 - **A qualified claim is the contradiction restated.** When two passages contradict, remove the claim and find the frame both can share; appending a qualification keeps the contradiction. (RMC guide, 2026-08-11.)
+
+## Additions from the misses-log sweep (2026-12-07)
+
+- **A published figure that counts identities says how many distinct names or sources stand behind it.** Then read the summary as someone who has only the published text: if they would infer more independent parties than there are, rewrite the sentence. As with a qualified claim (above), a footnote leaves the wrong reading in place. Raw data that backs the number satisfies the methodology rule and can still leave this one broken. (AI domain L-181.)
