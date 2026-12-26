@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Proves push-gate's one exemption (2026-12-24): a plain push of main to origin from the
+// Proves push-gate's first exemption (2026-12-24): a plain push of main to origin from the
 // Dwarf Colony folder passes without a prompt, and nothing else does. The exemption is an
 // exact allowlist, so most of this file is commands that must STILL ask.
 //
