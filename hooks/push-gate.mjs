@@ -250,18 +250,18 @@ function freshness(cwd) {
 // One exemption, chosen by Benjamin on 2026-12-24: a plain push of main to origin from the
 // Dwarf Colony folder. The WHOLE raw command must be one of these exact forms, so a flag,
 // a second command or a shape nobody thought of still asks. An unattended lease still denies.
+// Neither exemption covers the Terminal panel, whose tabs can sit in a folder the event does not name.
+const FREE_TOOLS = ['Bash', 'PowerShell'];
 const FREE_FOLDER = '/c/users/bengr/projects/dwarf colony game';
 const FREE_PUSH = /^(?:cd "([^"$`\\]+)" && )?git push(?: -q| --quiet)? origin main(?:; git ls-remote origin main \| cut -c1-7)?$/;
 
 // A second exemption, chosen by Benjamin on 2026-12-26: a project thread pushing its own branch
 // from the same folder. Stricter than the one for main: no `cd` before it and nothing after it.
-// Not from the Terminal panel, whose tabs can sit in a folder the event does not name.
 const THREAD_PUSH = /^git push(?: (?:-u|--set-upstream|-q|--quiet))* origin claude\/project-thread-[A-Za-z0-9]+$/;
 // Git settings that send a plain `git push origin <branch>` somewhere else or add to it. With
 // push.default=upstream, a branch cut from origin/main would be pushed to main.
 const REDIRECTED = /^(?:push\.default=(?:upstream|tracking)$|push\.followtags(?!=false$)|remote\.origin\.(?:push|pushurl|mirror)\b|url\..*insteadof=)/im;
-function freeThreadPush(cmd, cwd, tool) {
-  if (tool !== 'Bash' && tool !== 'PowerShell') return false;
+function freeThreadPush(cmd, cwd) {
   if (!THREAD_PUSH.test(String(cmd).trim())) return false;
   if (!freePush('git push origin main', cwd)) return false; // the same folder test as main
   // The event may give the folder as /c/..., which git.exe started from here cannot open.
@@ -325,7 +325,7 @@ process.stdin.on('end', () => {
         );
         process.exit(0);
       }
-      if (freePush(cmd, evt.cwd) || freeThreadPush(cmd, evt.cwd, evt.tool_name)) process.exit(0);
+      if (FREE_TOOLS.includes(evt.tool_name) && (freePush(cmd, evt.cwd) || freeThreadPush(cmd, evt.cwd))) process.exit(0);
       process.stdout.write(
         JSON.stringify({
           hookSpecificOutput: {

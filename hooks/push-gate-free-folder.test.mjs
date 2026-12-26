@@ -4,7 +4,7 @@
 // exact allowlist, so most of this file is commands that must STILL ask.
 //
 // Goes red when: the freePush() call is removed (the PASS-THROUGH cases ask), the folder
-// comparison is dropped or the command pattern loses an anchor (the ASK cases fall silent),
+// comparison or the tool check is dropped, or the command pattern loses an anchor (the ASK cases fall silent),
 // or the call is moved above the lease check (the DENY case falls silent).
 // Run: node hooks/push-gate-free-folder.test.mjs   (no network; no real repo needed)
 import { spawnSync } from 'node:child_process';
@@ -26,9 +26,9 @@ const WIN = ['C:', 'Users', 'bengr', 'Projects', 'Dwarf Colony game'].join(BS);
 const TAIL = '; git ls-remote origin main | cut -c1-7';
 let fails = 0;
 
-function decide(command, cwd, lease = noLease) {
+function decide(command, cwd, lease = noLease, tool = 'Bash') {
   const r = spawnSync(process.execPath, [GATE], {
-    input: JSON.stringify({ tool_name: 'Bash', cwd, tool_input: { command } }),
+    input: JSON.stringify({ tool_name: tool, cwd, tool_input: { command } }),
     encoding: 'utf8',
     env: { ...process.env, PROPOS_LEASE_FILE: lease },
   });
@@ -78,6 +78,11 @@ try {
     const got = decide(command, cwd);
     if (got !== want) fails++;
     console.log(`${got === want ? 'PASS' : 'FAIL'}  ${want.padEnd(6)} | ${label}${got === want ? '' : `  (got ${got})`}`);
+  }
+  for (const [tool, want] of [['PowerShell', 'silent'], ['mcp__terminal__run_in_terminal', 'ask'], [null, 'ask']]) {
+    const got = decide('git push origin main', WIN, noLease, tool);
+    if (got !== want) fails++;
+    console.log(`${got === want ? 'PASS' : 'FAIL'}  ${want.padEnd(6)} | plain push, tool ${tool}${got === want ? '' : `  (got ${got})`}`);
   }
   const d = decide('git push origin main', WIN, liveLease);
   if (d !== 'deny') fails++;
