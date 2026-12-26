@@ -178,8 +178,9 @@ function tested(list, from, action, variable) {
 /** Does the test at k decide what runs next: an `if`, or a test joined by && or `|| exit`? */
 function decides(list, k) {
   const s = list[k];
-  if (/^(?:if|elif|case|switch)\b/i.test(s.text) || s.op === '&&') return true;
-  if (/^(?:exit|return)\b/i.test(s.text)) return true;
+  if (/^(?:if|elif|case|switch|exit|return)\b/i.test(s.text)) return true;
+  if (!/^(?:test\s|\[)/.test(s.text)) return false; // `echo $? && commit` tests nothing
+  if (s.op === '&&') return true;
   return s.op === '||' && branch(list, k + 1).some((b) => STOPS.test(bare(b.text)));
 }
 
