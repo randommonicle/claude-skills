@@ -7,7 +7,7 @@
 //      all three tools, and matches each as Claude Code reads a matcher (enumerate-the-set:
 //      the matcher a later edit forgets is the one this fails on);
 //   2. each PreToolUse gate fires on a terminal-tool event exactly as on a Bash one;
-//   3. dialect: the two gates that parse quoting read the terminal tool as PowerShell on
+//   3. dialect: the hooks that parse quoting read the terminal tool as PowerShell on
 //      Windows and as POSIX elsewhere, on commands where the two readings disagree, so the
 //      case fails if the mapping is lost in either direction.
 // record-time-warn.mjs (PostToolUse) reads no tool name; part 1 covers its matcher.
@@ -75,6 +75,7 @@ const GATES = [
   ['kill-guard.mjs', 'Stop-Process -Name node', 'deny'],
   ['delete-guard.mjs', 'rm -r "$SOMEWHERE"', 'ask'],
   ['byte-layer-warn.mjs', "sed -i 's/a/b/' NOTES.md", 'warn'],
+  ['check-gate-warn.mjs', 'npm test; git commit -m x', 'warn'],
 ];
 const env = { SURGERY_LOG_PATH: join(scratch, 'SURGERY_LOG.jsonl') };
 for (const [hook, command, want] of GATES) {
@@ -96,6 +97,8 @@ const DIALECT = [
   ['delete-guard.mjs', `Write-Output "c:${BS}temp${BS}"; Remove-Item $where -Recurse #"`],
   // PowerShell: backtick-dollar is a literal $, nothing is printed. POSIX: a print of the var.
   ['secret-echo-guard.mjs', `echo "${BT}$GITHUB_TOKEN"`],
+  // PowerShell: the string ends at the second quote, so the commit runs. POSIX: it is text.
+  ['check-gate-warn.mjs', `npm test; Write-Output "c:${BS}temp${BS}"; git commit -m x #"`],
 ];
 for (const [hook, command] of DIALECT) {
   const ps = decision((await run(hook, evt('PowerShell', command))).out);
