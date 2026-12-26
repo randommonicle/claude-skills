@@ -1203,12 +1203,8 @@ function psStatement(words, ctx, raw, piped, cond, docs, lit) {
       return r;
     });
   }
-  if (head === null && p0.k !== 'lit') {
-    if (p0.k === 'block') return runBlocks();
-    // `& $exe args` runs a command; `$x`, `'a' + $b` and `(...)` are values.
-    return psExpression(words, ctx, raw);
-  }
-  if (head === null || head === undefined) {
+  if (p0.k === 'block') return runBlocks(); // `& { ... }`, or a block kept in a variable
+  if (head === undefined) {
     if (p0.k === 'lit' && p0.q) {
       const called = words.length > 1 && !words[1].join && lit(words[1]) !== '+';
       if (!called) return psExpression(words, ctx, raw);

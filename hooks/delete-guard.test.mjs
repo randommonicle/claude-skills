@@ -191,6 +191,10 @@ stop('[IO.Directory]::Delete', "[System.IO.Directory]::Delete(\"$env:TEMP/shared
 stop('.Delete($true)', '(Get-Item "$env:TEMP/shared").Delete($true)', PS);
 stop('try block', 'try { Remove-Item $env:TEMP/shared -Recurse } catch {}', PS);
 stop('unknown variable', 'Remove-Item $where -Recurse', PS);
+stop('block run by the call operator', '& { Remove-Item $env:TEMP/shared -Recurse }', PS);
+stop('block run by the call operator, piped on', '& { Remove-Item $env:TEMP/shared -Recurse } 2>$null | Out-Null', PS);
+stop('block that takes the folder', '& { param($p) Remove-Item $p -Recurse } $env:TEMP/shared', PS);
+stop('block kept in a variable', '$b = { Remove-Item $env:TEMP/shared -Recurse }; & $b', PS);
 stop('-Include', 'Remove-Item $env:TEMP -Include *.txt -Recurse', PS);
 stop('comma list', 'Remove-Item build, $env:TEMP/shared -Recurse', PS);
 stop('Invoke-Expression', 'iex "Remove-Item $env:TEMP/shared -Recurse"', PS);
@@ -238,6 +242,8 @@ pass('python in the project', `python -c "import shutil; shutil.rmtree('build')"
 pass('node in the project', `node -e "require('fs').rmSync('build',{recursive:true})"`);
 pass('Remove-Item in the project', 'Remove-Item build -Recurse -Force', PS);
 pass('Get-ChildItem in the project', 'Get-ChildItem . -Filter *.tmp -Recurse | Remove-Item', PS);
+pass('block run by the call operator, in the project', '& { Remove-Item build -Recurse }', PS);
+pass('program held in a variable', '& $exe clean --all', PS);
 pass('Remove-Item one file', 'Remove-Item "$env:TEMP/r1.txt" -ErrorAction SilentlyContinue', PS);
 pass('Remove-Item -WhatIf', 'Remove-Item $env:TEMP/r*.txt -WhatIf', PS);
 pass('New-Item folder of its own', '$d = Join-Path $env:TEMP ([guid]::NewGuid().ToString()); New-Item -ItemType Directory $d | Out-Null; Remove-Item $d -Recurse', PS);
