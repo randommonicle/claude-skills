@@ -16,7 +16,7 @@ ask: none (board declared dead 2026-11-09, DECISIONS 2026-11-09)
 
 ## In flight
 
-- PR #63, draft, rebuilds PR #43 (two editable surfaces) on current `main`; close #43 once #63 merges
+- PR #63, draft, rebuilds PR #43 (two editable surfaces) on current `main`; close #43 once #63 merges. PR #64 (`delete-guard`, a new hook) is open and unreviewed here
 
 ## Deferred, with grep anchors
 
