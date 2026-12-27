@@ -5,6 +5,15 @@ the git history. Newest first. Lessons live in LESSONS_LEARNED.md; this file
 records choices, with enough of the why that a later session does not
 relitigate them.
 
+## 2026-12-27 The Haiku trial is over: Sonnet and Opus only
+
+Ben, 2026-12-27: "i think we stick with sonnet and opus, im not sure how well haiku will work
+ultimately". This ends the trial of Haiku for mechanical agent work begun 2026-12-18. Sonnet
+takes mechanical work and building; Opus takes judgement and review. `commission-the-roster` and
+`committee-review` no longer offer a cheap tier. The 2026-10-11 entry below, which kept the
+cheap tier for mechanical work, is superseded on that point. Haiku's prices and cache limits stay
+in context-economy's `references/provider-mechanics.md` as reference facts.
+
 ## 2026-12-27 Five rules that made Claude stop or narrow safe work are loosened
 
 Ben asked for rules Claude had written for itself without his agreement to be found. The audit

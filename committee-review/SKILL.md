@@ -36,10 +36,10 @@ lands; whole-repo equal weight or recency-weighted.
   cannot spawn or write (Explore-class) rather than trusting an instruction. Chair's helper
   split that worked: database integrity / application code / docs-vs-reality.
   Two tiers, both worth keeping: up to three **strong-model helpers** for judgement work
-  (schema drift, code quality, compliance reasoning), and up to three **fast/cheap-tier
+  (schema drift, code quality, compliance reasoning), and up to three **mid-tier (Sonnet)
   helpers** for genuinely mechanical sweeps only: digesting oversized advisor or log dumps,
-  verifying a long list item-by-item, counting and grep fan-outs. The cheap tier is an option,
-  not a default; if a task needs judgement, it gets the strong model or it waits.
+  verifying a long list item-by-item, counting and grep fan-outs. If a task needs judgement,
+  it gets the strong model or it waits. Haiku is not used (DECISIONS 2026-12-27).
 
 ## Phase 0: evidence pass (before any reviewer launches)
 
