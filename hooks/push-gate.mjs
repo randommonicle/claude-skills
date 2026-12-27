@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // PreToolUse hook, matcher: Bash|PowerShell|mcp__terminal__run_in_terminal. Mechanical enforcement of confirm-before-push:
 // any push, PR merge, or remote branch deletion gets permissionDecision "ask",
-// forcing the per-action prompt. NOTE: "ask" does NOT hold in bypassPermissions;
+// forcing the per-action prompt, apart from the exact-form exemptions further down
+// (since 2026-12-27 they include a plain push of an existing feature branch). NOTE: "ask" does NOT hold in bypassPermissions;
 // see the 2026-09-17 SECOND finding below for the measurement and for the lease
 // check that covers the unattended case with "deny".
 //
@@ -64,7 +65,7 @@
 // the one decision that holds in every mode. Attended sessions are unchanged and
 // still get the ask, because a human can answer it.
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { isAbsolute, join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 
@@ -260,7 +261,34 @@ const FREE_PUSH = /^(?:cd "([^"$`\\]+)" && )?git push(?: -q| --quiet)? origin ma
 const THREAD_PUSH = /^git push(?: (?:-u|--set-upstream|-q|--quiet))* origin claude\/project-thread-[A-Za-z0-9]+$/;
 // Git settings that send a plain `git push origin <branch>` somewhere else or add to it. With
 // push.default=upstream, a branch cut from origin/main would be pushed to main.
-const REDIRECTED = /^(?:push\.default=(?:upstream|tracking)$|push\.followtags(?!=false$)|remote\.origin\.(?:push|pushurl|mirror)\b|url\..*insteadof=)/im;
+const REDIRECTED = /^(?:push\.default=(?:upstream|tracking)$|push\.followtags(?!=false$)|push\.recursesubmodules=(?:on-demand|only)$|submodule\.recurse=true$|remote\.origin\.(?:push|pushurl|mirror)\b|url\..*insteadof=)/im;
+
+// Ben, 2026-12-27: the ask is for protected branches, merges, forced pushes and deletions. A plain
+// push of an existing feature branch passes, from any repository. The WHOLE command must be this one
+// form, so a flag not listed, a refspec, a second command or a bare `git push` still asks.
+const BRANCH_PUSH = /^(?:cd "([^"$`\\]+)" && )?git(?: -C (?:"([^"$`\\]+)"|([^\s"'$`;&|<>()\\]+)))? push(?: (?:-u|--set-upstream|-q|--quiet))* origin ([A-Za-z0-9][A-Za-z0-9._/-]*)$/;
+// Names that usually hold or deploy the live code. The remote's default branch is checked as well.
+const PROTECTED = /^(?:head|main|master|trunk|develop|staging|production|prod|live|gh-pages|(?:release|deploy)(?:[/-].*)?)$/i;
+function freeBranchPush(cmd, cwd) {
+  const m = String(cmd).trim().match(BRANCH_PUSH);
+  if (!m) return false;
+  const [, cdTo, quoted, bare, branch] = m;
+  const named = quoted ?? bare;
+  if (PROTECTED.test(branch) || (cdTo && named)) return false;
+  // The event and the command may give a folder as /c/..., which git.exe started from here cannot open.
+  const native = (p) => (process.platform === 'win32' ? p.replace(/^\/([A-Za-z])(?=\/|$)/, '$1:') : p);
+  const to = cdTo ?? named;
+  if (!cwd && !(to && isAbsolute(native(to)))) return false;
+  const dir = resolve(native(cwd || '.'), native(to ?? '.'));
+  const git = (...args) => run(['-C', dir, ...args]);
+  // An existing local branch, and not also a tag: a pushed tag can start a release.
+  if (git('show-ref', '--verify', '--quiet', `refs/heads/${branch}`) === null) return false;
+  if (git('show-ref', '--verify', '--quiet', `refs/tags/${branch}`) !== null) return false;
+  const main = git('symbolic-ref', '--quiet', 'refs/remotes/origin/HEAD');
+  if (main && main.toLowerCase() === `refs/remotes/origin/${branch}`.toLowerCase()) return false;
+  const settings = git('config', '--list');
+  return settings !== null && !REDIRECTED.test(settings);
+}
 function freeThreadPush(cmd, cwd) {
   if (!THREAD_PUSH.test(String(cmd).trim())) return false;
   if (!freePush('git push origin main', cwd)) return false; // the same folder test as main
@@ -325,7 +353,8 @@ process.stdin.on('end', () => {
         );
         process.exit(0);
       }
-      if (FREE_TOOLS.includes(evt.tool_name) && (freePush(cmd, evt.cwd) || freeThreadPush(cmd, evt.cwd))) process.exit(0);
+      const free = () => freePush(cmd, evt.cwd) || freeThreadPush(cmd, evt.cwd) || freeBranchPush(cmd, evt.cwd);
+      if (FREE_TOOLS.includes(evt.tool_name) && free()) process.exit(0);
       process.stdout.write(
         JSON.stringify({
           hookSpecificOutput: {

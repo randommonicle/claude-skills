@@ -268,7 +268,7 @@ becomes a skill when the same mistake turns up in more than one project.
 | **secrets-in-output** | leaf + hook (`secret-echo-guard.mjs`) | Nothing that can carry a secret value reaches a tool result: presence and length only, names not values, .env by its keys, provider status and API responses captured and allowlisted; the hook denies the command shapes that print one. |
 | **dependency-upgrade-verification** | leaf (micro) | npm pack both versions and diff the deciding file when runtime data can't distinguish success from failure. |
 | **safe-smokes** | leaf (routed by prove-it-can-fail) | Never destructive against shared data in tests; flip-and-restore; teardown asserts its row counts. |
-| **confirm-before-push** | policy behind the push-gate hook | Per-action authorisation for pushes, merges, and remote branch deletion, with the deletion preflight. |
+| **confirm-before-push** | policy behind the push-gate hook | Per-action authorisation for protected-branch and forced pushes, merges, and remote branch deletion, with the deletion preflight. |
 | **flag-deferred-items** | leaf | Grep-able anchors at the deferred work's landing site; .fixme() carries the anchor; dormant controls say so. |
 | **checkpoint-log** | leaf | Per-commit checkpoint notes in a committed WORKLOG.md for multi-commit units; close with an explicit checklist walk, wiring steps included. |
 | **handover** | leaf | Structured handover from a real context reading (/context, or the desktop app's get_usage tool), or an honestly recorded gap where neither exists; supersession stamps; carry-forwards cite live state. |
@@ -331,8 +331,9 @@ None of this is obvious once it is running, and the first item can interrupt you
 
 - **Fourteen hook scripts are wired**, listed in [hooks/HOOKS.md](hooks/HOOKS.md).
   - Two ask before acting. `push-gate` stops `git push`, `gh pr merge` and remote branch deletion
-    for your confirmation. `sql-surgery-warn` does the same for destructive SQL. If you do not
-    want a prompt on every push, skip the plugin and take the skills only.
+    for your confirmation, apart from a plain push of an existing feature branch. `sql-surgery-warn`
+    does the same for destructive SQL. If you do not want those prompts, skip the plugin and take
+    the skills only.
   - Two refuse outright. `secret-echo-guard` blocks a command that would print a secret value.
     `kill-guard` blocks killing a process by name or pattern, such as `pkill` or
     `Stop-Process -Name`. Killing by process ID still works.
