@@ -1,6 +1,6 @@
 ---
 name: contract-review
-description: Review a contract or lease for one named party, grading each risk against the exact clause it rests on. Every finding quotes its clause; caps, indemnities and exits are graded only with their interacting clauses; statutory points go to a verification list unless retrieved this session. Triggers on "review this lease from the tenant's side" or a contract audit. Does not fire on a neutral summary, an obligations extraction on its own, drafting from scratch, version comparison, or a notice (legal-notice-handling).
+description: Review a contract or lease for one party, grading each risk against the exact clause it rests on. Every finding quotes its clause; caps, indemnities and exits are graded only with their interacting clauses; statutory points go to a verification list unless retrieved this session. Triggers on "review this lease from the tenant's side" or a contract audit. Does not fire on a neutral summary, an obligations extraction on its own, drafting from scratch, version comparison, or a notice (legal-notice-handling).
 ---
 
 # Contract review
@@ -31,7 +31,8 @@ result line. Any failure is red; fix it before the review goes out.**
    sub-clause, schedule paragraph or defined term, as numbered in the document) and a non-empty
    `Quoted words` cell holding the operative words copied from that clause. Red output:
    `Row 4: Clause empty` or `Row 4: no quoted words`. A heading is not operative wording.
-2. **Law check.** Search every section of your output except the verification list for statute,
+2. **Law check.** Search every section of your output except the verification list and the
+   judgement section (rule 10) for statute,
    regulation and case markers (`Act`, `section`, `s.`, `ss.`, `Sch.`, `para`, `Part`, `reg.`,
    `Regulations`, `SI`, an Act abbreviation such as `LTA` or `CLRA`, a year in square brackets,
    ` v `) and for statements of legal effect (`void`, `unenforceable`, `by law`, `statutory`,
@@ -51,9 +52,12 @@ has not been checked.
 
 ## Supporting rules
 
-1. **Side first, and it blocks.** If the request does not name the party you act for, ask, and
-   produce nothing until you have the answer. Do not infer it from the file name or the order of the parties. The same cap is a
-   win for one side and a problem for the other.
+1. **Side first, and it is stated.** If the request does not name the party you act for, take
+   the most likely one from the request and what you know of the user, say in the first line
+   that it is an assumption and what it rests on, and carry on. The same cap is a win for one
+   side and a problem for the other, so offer to redo it for the other side. Where nothing
+   points either way, pick one, say that it is arbitrary, and do not rest it on the file name
+   or the order of the parties.
 2. **Say what you were given.** One line before anything else: complete executed document,
    complete draft, excerpt, single clause, heads of terms, or not a contract. For an excerpt,
    state that clauses you have not seen may qualify or contradict it. Say whether you are
@@ -81,8 +85,12 @@ has not been checked.
    tells the client nothing; a Critical softened for balance is a wrong review.
 9. **Redlines only when asked, and never without a fallback.** Match the document's own defined
    terms, numbering and register.
-10. **No verdicts.** Do not say whether to sign, and do not predict how a court or tribunal would
-    decide. Set out what the words do and what turns on the law.
+10. **A view when asked, labelled as judgement.** If the user asks whether to sign, or how a
+    court or tribunal would be likely to decide, answer. Put it in its own section headed
+    `Judgement`, say what it rests on (clause numbers, and the verification-list rows for any
+    point of law), how confident you are and what would change it. Any statute, section or case
+    named there is marked `Retrieved` on the verification list, or is described as unverified
+    in the same sentence. Unasked, set out what the words do and what turns on the law.
 
 ## Modes
 
@@ -134,13 +142,14 @@ the law check.
    override, limitation period, consent or registration requirement, and customary-practice
    claim lives here and nowhere else.
 5. **Questions for the client.** Commercial points the documents cannot answer.
-6. **Self-check line** from the rule above.
+6. **Judgement**, only when a view was asked for (rule 10).
+7. **Self-check line** from the rule above.
 
 ## Do not
 
 - Do not state a statute, section, regulation or case as law from memory, in any section, in
   any mode. One you have not retrieved appears only as an open question in the verification
-  list.
+  list, or in the judgement section marked unverified.
 - Do not grade a cap, indemnity or exit clause without reading the clauses that qualify it.
 - Do not describe or guess at the contents of a document you were not given.
 - Do not put a legal conclusion and a document finding in the same sentence; the reader must be
