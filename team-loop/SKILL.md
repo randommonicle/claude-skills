@@ -230,7 +230,7 @@ archived packages on it: their checks are the oracle and their ledger lines the 
 
 ## What this skill does not do
 
-It does not decide when to wrap up (the context bands do) or what a dated handover contains
+It does not decide when to wrap up (the operator does) or what a dated handover contains
 (`handover`). It does not spawn agents or price a wave (`commission-the-roster`,
 `price-the-spend`). It never pushes, merges or spends on a board answer.
 
