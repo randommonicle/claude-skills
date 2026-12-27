@@ -1,11 +1,11 @@
 ---
 name: handover
-description: Produce a structured handover note when the context window fills or the user asks to wrap up. Take the real percentage from /context or, in the Claude desktop app, the get_usage tool; never estimate, and where neither exists record the gap verbatim rather than inventing a figure. Triggers when the context band reaches amber or red, when the user says "wrap up", "handover", or "hand off", or before deliberately ending a long working session.
+description: Produce a structured handover note when the context window fills or the user asks to wrap up. A full window never stops work by itself. Take the real percentage from /context or, in the Claude desktop app, the get_usage tool; never estimate, and where neither exists record the gap verbatim rather than inventing a figure. Triggers when the context band reaches amber or red, when the user says "wrap up", "handover", or "hand off", or before deliberately ending a long working session.
 ---
 
 # Handover note
 
-The global operating rules define context bands: green below 50%, yellow 50 to 65%, amber 65 to 75%, red above 75%. At yellow, mention the reading and keep commits small with explicit scope cuts. At amber, take no new work units. At red, stop and hand over. This skill defines what the handover contains and how to produce it.
+The global operating rules define context bands: green below 50%, yellow 50 to 65%, amber 65 to 75%, red above 75%. The bands say when to report and record. They do not stop work: at yellow, mention the reading; at amber or red, bring the handover note up to date, push what is committed where that is already authorised, and carry on with what the user asked for. Stop only when the user says so or the harness cannot go on. This skill defines what the handover contains and how to produce it.
 
 ## When this applies
 
@@ -15,7 +15,7 @@ The global operating rules define context bands: green below 50%, yellow 50 to 6
 
 ## Step 1: measure, never estimate
 
-Run `/context` first and use the real figure. Do not guess or estimate the percentage. Run `/context` and use the figure it returns. The whole point of the bands is that the decision to wrap is made on a real reading, not a feeling.
+Run `/context` first and use the real figure. Do not guess or estimate the percentage. Run `/context` and use the figure it returns. The whole point of the bands is that the decision to write the note is made on a real reading, not a feeling.
 
 In the Claude desktop app the agent cannot type `/context`, but the reading is one tool call
 away: `mcp__ccd_session_mgmt__get_usage` with `session_id: "self"`. It is usually deferred, so
@@ -93,7 +93,7 @@ folding these in later", and were never folded in.
 
 ## What this skill does not do
 
-It does not decide to wrap up; the context bands do that. It does not push or commit on its own. It produces the note and persists it, leaving the push gate intact.
+It does not decide to wrap up; the user does that. It does not push or commit on its own. It produces the note and persists it, leaving the push gate intact.
 
 ## Why
 
