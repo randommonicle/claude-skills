@@ -5,7 +5,7 @@ description: State the file list, test list, and out-of-scope items before writi
 
 # Plan before code
 
-On any non-trivial commit, state the plan explicitly before writing any code. Wait for the user's confirmation before touching files.
+On any non-trivial commit, state the plan explicitly before writing any code. If the user has already asked for the build, carry on once it is stated. "How to apply" says when to wait.
 
 ## When this applies
 
@@ -23,7 +23,7 @@ This skill does not fire on:
 - Doc typo corrections
 - Trivial config tweaks where the change is fully specified by the user's request
 
-If unsure whether a commit qualifies, treat it as non-trivial and produce the plan. The cost of a plan-first gate on a small commit is one round-trip; the cost of skipping it on a large one is rework.
+If unsure whether a commit qualifies, treat it as non-trivial and produce the plan. A plan on a small commit costs a few lines; skipping it on a large one costs rework.
 
 ## What the plan must contain
 
@@ -35,7 +35,13 @@ If unsure whether a commit qualifies, treat it as non-trivial and produce the pl
 
 ## How to apply
 
-After producing the plan, stop. Wait for explicit go-ahead before writing code.
+If the user has asked for the thing to be built, state the plan and carry on in the same turn. The plan is there so they can redirect, and they can do that while the work goes on.
+
+Stop after the plan and wait for a go-ahead only when:
+
+- they asked for a plan or a design, not a build;
+- the right shape is open, so that two readings of the request would produce different work;
+- the work includes a step that is hard to undo (a migration against live data, a deletion, a send, a release), in which case the rest can be built and that step waits.
 
 If the project has additional plan-first requirements (migration verification queries, competitor-parity audits, UX rule enumeration, etc.), the project-level CLAUDE.md or project memory will name them. Read those before producing the plan so the plan contains everything the project requires.
 

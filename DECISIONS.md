@@ -5,6 +5,24 @@ the git history. Newest first. Lessons live in LESSONS_LEARNED.md; this file
 records choices, with enough of the why that a later session does not
 relitigate them.
 
+## 2026-12-27 Five rules that made Claude stop or narrow safe work are loosened
+
+Ben asked for rules Claude had written for itself without his agreement to be found. The audit
+could show none as never agreed; five were unclear, and on a decision card he chose "All five,
+as suggested". Each is its own PR, so a rule is changed only once its PR is merged.
+
+- `plan-first`: when the build has already been asked for, state the plan and carry on.
+- `handover`: the context bands no longer stop work.
+- `confirm-before-push` and `push-gate`: the ask is for protected branches, merges, forced
+  pushes and deletions. A plain push of an existing feature branch is free.
+- `contract-review`: a view on signing or likely outcome is given when asked, labelled as
+  judgement; an unnamed side is assumed and stated.
+- `commission-the-roster`: roster approval only above two agents.
+
+**Why it matters:** a rule that stops safe, wanted work is a cost on every session. A new rule
+of that kind should say who agreed to it. "Ratified" in the 2026-07-23 sections means a vote of
+three Claude reviewers (`docs/REVIEW_2026-07-23_skill_proposals.md`), not Ben's approval.
+
 ## 2026-12-18 No skill named `verify` yet, despite Anthropic now recommending one
 
 Ben, on the TLDR review's recommendation 6: "Keep the rule". A personal or project skill named
