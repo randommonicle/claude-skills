@@ -1,6 +1,6 @@
 ---
 name: commission-the-roster
-description: Before spawning a fleet of agents, publish a roster for the operator's approval - role, model tier, token budget, scope and single artifact per agent - and brief each agent with pre-verified facts instead of questions. Triggers when appointing a lead agent, delegating a multi-agent wave, planning a commission whose shape is not yet known, choosing which model tier does which job, or when a usage window emptied faster than the work justified. Does not fire on spawning one agent for one bounded task, and does not price the result (price-the-spend reports the burn afterwards).
+description: Before spawning more than two agents, publish a roster for the operator's approval - role, model tier, token budget, scope and single artifact per agent - and brief each agent with pre-verified facts instead of questions. Triggers when appointing a lead agent, delegating a multi-agent wave, planning a commission whose shape is not yet known, choosing which model tier does which job, or when a usage window emptied faster than the work justified. Does not fire on spawning one agent for one bounded task, and does not price the result (price-the-spend reports the burn afterwards).
 ---
 
 # Commission the roster
@@ -43,7 +43,11 @@ An operator who says "the slot went in ninety minutes" has the second problem. A
 says "that wave was expensive" has the first. The same complaint usually contains both, and
 capping headcount only ever addresses one of them. Say which one you are fixing.
 
-## Rule 1: the roster is approved before anything spawns
+## Rule 1: above two agents, the roster is approved before anything spawns
+
+**One or two agents for a piece of work need no approval:** say which agents and models are
+being used and get on with it. The count is every agent for that piece of work, helpers and
+later waves included, however they are staggered. Above two:
 
 The operator cannot approve a plan that does not exist yet, which is the whole difficulty. So do
 not ask them to. Hand the lead an **allocation policy**, require it to publish a **roster**
@@ -199,7 +203,7 @@ lead produces the roster in reply.
 ```
 COMMISSION: <one line, what this wave delivers>
 
-Before spawning anything, publish a roster for my approval:
+If this needs more than two agents, publish a roster for my approval before spawning:
 | # | Role | Model | Budget | Scope (paths) | Single artifact | Fresh/resume |
 
 Apply this allocation policy and justify any departure IN the roster:
