@@ -1,17 +1,19 @@
 ---
 name: confirm-before-push
-description: Always ask explicitly before pushing to a remote or fast-forwarding a protected branch. Per-action authorisation, not standing approval. Triggers on any git push, merge, or branch fast-forward operation, regardless of whether previous pushes in the same session were approved.
+description: Ask explicitly before pushing to a protected branch, merging into one, force pushing or deleting a remote branch. Per-action authorisation, not standing approval. A plain push of a feature branch needs no ask. Triggers on any git push, merge, or branch fast-forward operation.
 ---
 
 # Confirm before push or merge
 
-Always ask before pushing to a remote, merging to a protected branch, or fast-forwarding a protected branch. Each action needs its own explicit authorisation. Past approvals in the same session do not extend to future ones.
+Always ask before pushing to a protected branch, merging or fast-forwarding into one, force pushing, or deleting a remote branch. Each of those needs its own explicit authorisation. Past approvals in the same session do not extend to future ones.
+
+A plain push of a feature branch (not forced, not a tag, not a branch that deploys) needs no ask: push it and say that you did. If that branch's pull request is set to merge itself when green, the push can land on the protected branch, so ask.
 
 ## When this applies
 
 This skill fires on:
 
-- Any `git push` to a remote
+- Any `git push` to a protected or deploying branch, or of a tag
 - Any `git merge` into main, master, or another protected branch
 - Any fast-forward of a protected branch (`git push origin HEAD:main`)
 - Any history-rewriting push (`--force`, `--force-with-lease`)
@@ -21,10 +23,10 @@ This skill applies even when the project's convention is direct-to-main solo shi
 
 ## How to apply
 
-After committing locally, summarise what's on the branch and ask before pushing. Examples:
+Before a gated action, summarise what's on the branch and ask. Examples:
 
-- "Committed locally as `<sha> <message>`. Three files, plus one migration. Ready to push to origin?"
-- "Worktree branch has two commits ahead of main. Push the branch first, then fast-forward main?"
+- "Committed locally as `<sha> <message>`. Three files, plus one migration. Ready to push to main?"
+- "Branch pushed, two commits ahead of main. Fast-forward main?"
 
 Wait for explicit confirmation. Words like "yes", "push it", "go ahead", "proceed" are clear authorisations. Ambiguous responses ("looks good", "nice") are not.
 
@@ -43,13 +45,13 @@ If any step fails, stop and report rather than continuing to the next.
 
 ## What this skill does not do
 
-Local commits do not require this gate. Commit freely; the gate is on the moment work leaves the machine or lands on a protected branch.
+Local commits and plain feature-branch pushes do not require this gate. The gate is on the moment work lands on a protected branch, or when history or a remote branch can be lost.
 
 Branch creation, worktree setup, and similar local operations are not push events and do not trigger this skill.
 
 ## Why
 
-Pushing is visible to others and hard to reverse. CI runs, deploy webhooks, and anyone watching the repository all consume pushes the moment they land. Even on a solo direct-to-main project, every push is the moment a commit becomes off-machine durable and shared. Per-action authorisation prevents the case where standing approval from earlier in a session is used to push work the user has not yet reviewed.
+A push to a protected branch is visible to others and hard to reverse: CI, deploy webhooks and anyone watching the repository consume it the moment it lands. Per-action authorisation prevents standing approval from earlier in a session being used to land work the user has not reviewed. A feature branch can be dropped, so asking for each push of one cost more than it protected (Ben, 2026-12-27).
 
 ## Remote branch deletion (added 2026-07-23)
 
@@ -78,5 +80,6 @@ today. Redundancy means content-on-main AND no open PR — never a name or someo
   separately with `git -C`.
 
 Enforcement note: the push-gate hook (hooks/push-gate.mjs) mechanises this gate by forcing
-the permission prompt on pushes, PR merges, and remote ref deletion. The hook is the
-control; this skill is the policy and the preflight.
+the permission prompt on pushes, PR merges, and remote ref deletion, letting through a plain
+push of an existing feature branch. The hook is the control; this skill is the policy and the
+preflight.
