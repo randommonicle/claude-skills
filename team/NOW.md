@@ -1,9 +1,9 @@
 # NOW: claude-skills
 
 template: team-loop NOW v1
-updated: 2026-12-26 19:44 GMT, cloud project thread. Diagnoses are unverified unless marked. Home PC facts come from a read-only local thread at 18:07 GMT the same day
-topic: between sweeps. The library now runs from a Claude Project; the fifth sweep (`docs/SKILL_PROPOSALS_2026-12-07.md`) has its Tier 1 merged and its Tier 2 unbuilt
-next: build two Tier 2 rows, each as its own draft PR (Ben, 2026-12-26): the `substantiate-outward-claims` row of `docs/SKILL_PROPOSALS_2026-12-07.md`, and its "do not commit after a failed check" rule as a warn-only hook. The other Tier 2 rows of that document and of `docs/SKILL_PROPOSALS_2026-11-23.md` are held, because the skills they would extend are not loading
+updated: 2026-12-27 16:48 GMT, cloud project thread. Diagnoses are unverified unless marked. Home PC facts were read on 2026-12-26, not since
+topic: loosening five rules that stop or narrow safe work (DECISIONS 2026-12-27), one draft PR each
+next: Ben's ruling on those five PRs. The other Tier 2 rows of `docs/SKILL_PROPOSALS_2026-12-07.md` and `docs/SKILL_PROPOSALS_2026-11-23.md` are held, because the skills they would extend are not loading
 branches: main
 ask: none (board declared dead 2026-11-09, DECISIONS 2026-11-09)
 
@@ -14,10 +14,11 @@ ask: none (board declared dead 2026-11-09, DECISIONS 2026-11-09)
 - fddecc9 PR #61 and 0b5bc00 PR #62, two `push-gate` exemptions for one folder: a plain push of `main`, and of `claude/project-thread-<id>` branches. Bash and PowerShell only. Verified: four checks green on both merge commits
 - 0286093 PR #49, the claude.ai connector source, README section and an `index` job step. Verified before the merge: `connector/test.mjs` passes on the merged tree; four checks green on the merge commit. The merge deploys nothing
 - 71849a4 PR #64, `delete-guard`, a hook that stops a wildcard or folder delete outside the project; 89e73bd PR #63, `live-state-first`: compare both copies of a document kept in two places (rebuilds #43, now closed)
+- 4e13668 PR #66, the `substantiate-outward-claims` row; e807b64 PR #67, `check-gate-warn` (warn-only), wired on the home PC and seen warning there on 2026-12-26
 
 ## In flight
 
-- the two Tier 2 builds named in `next:`
+- the five draft PRs named in `next:`
 
 ## Deferred, with grep anchors
 
