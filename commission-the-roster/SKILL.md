@@ -79,12 +79,12 @@ tier to the kind of decision being made:
   gate): the strong build tier. This is where dual derivation and adversarial review belong.
 - **Unregulated build** (UI, tests, a refactor inside one module): the mid tier.
 - **Evidence collection, docs mechanics, grep sweeps, git chores, scaffolding, formatting:** the
-  mid tier, or the cheap tier where the output is purely mechanical.
+  mid tier (Sonnet). The cheap tier (Haiku) is not used (DECISIONS 2026-12-27).
 - **Adversarial review:** strong tier, on regulated diffs only. On an unregulated diff, name the
   check instead of spawning a reviewer. A seventeen-site comment pass is reviewed by a grep.
 
 Load **claude-api** for current model ids rather than naming versions here, and note the
-separate reliability constraint: cheap tiers drift on schema, so any grounding claim about
+separate reliability constraint: lower tiers drift on schema, so any grounding claim about
 columns or constraints comes back tier-scoped and gets re-grepped.
 
 ## Rule 3: delegate facts, not questions
@@ -158,7 +158,7 @@ wave, one repo:
 | Adversarial review | strong | nine pre-verified facts, tight file list | 144,467 | 36 |
 | Strategic review | strongest | verified findings only, repo access denied | **44,305** | **0** |
 
-The cheap tier cost 2.1x the strong one, and the most expensive model in the commission was the
+The mid tier cost 2.1x the strong one, and the most expensive model in the commission was the
 cheapest agent in it. Tier sets the rate, scope sets the volume, and volume wins by enough that
 tier barely shows. So mark the derive-it-yourself rows in the roster explicitly and budget them
 at a multiple rather than a discount. Handing over facts you do not have is not an option, and
@@ -213,7 +213,7 @@ Apply this allocation policy and justify any departure IN the roster:
 - Regulated build (migration, RLS, trigger, money, audit chain, statutory gate):
   strong build tier.
 - Unregulated build (UI, tests, single-module refactor): mid tier.
-- Evidence capture, docs, grep sweeps, git chores, scaffolding: mid or cheap tier.
+- Evidence capture, docs, grep sweeps, git chores, scaffolding: mid tier.
 - Adversarial review: strong tier, regulated diffs ONLY. Elsewhere name the check
   instead of spawning a reviewer.
 - Watching, polling, sitting, collating: NO agent. Blocking background command.
@@ -251,21 +251,8 @@ interns, zero watchers.
 - **The lead's own context is billed at the highest rate in the commission.** A lead drifting
   past half its window re-sends that window every turn. Keep the lead reading briefs and diffs,
   never repositories.
-- **The cheap tier is cheap only while its context is small.** Checked 2026-10-11: the current
-  cheap model bills every rate, cache reads included, five times higher on a prompt over 100,000
-  tokens. That moves it from about a twentieth of the mid tier's per-token price to about a
-  quarter, and its cache reads from a tenth of the mid tier's to a half. This skill's own
-  measurements put orientation alone at 60k to 120k, so a cheap-tier agent crosses the line early
-  and stays above it. Price a cheap-tier row at the over-100K rate unless its scope provably keeps
-  it under; for that tier, context per agent sets the rate as well as the volume (figures in
-  context-economy's `references/provider-mechanics.md`, prices in **claude-api**).
-- **Write the effort into the Model column, and never run a cheap-tier agent that owns a
-  verification step at low effort.** An unstated effort falls to whatever default applies, and
-  the API defaults differ by model. The evidence for the floor is single-source: an operator's published comparison
-  (Reddit, 2026-10) in which the cheap model at low effort skipped verification and explained the
-  gap with a build stall that never happened, while at high effort it made 385 requests against
-  29 at medium for no gain in quality and spent most of its price advantage. Treat both as a
-  hypothesis to measure on our own waves.
+- **Write the effort into the Model column.** An unstated effort falls to whatever default
+  applies, and the API defaults differ by model.
 - **Two agents in one working copy invalidate every recon either did.** Give each agent its own
   worktree or serialise them, and expect a fresh worktree to need a dependency install before
   anything runs. See **parallel-work-recon**.

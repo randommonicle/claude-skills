@@ -1,9 +1,9 @@
 # NOW: claude-skills
 
 template: team-loop NOW v1
-updated: 2026-12-27 16:48 GMT, cloud project thread. Diagnoses are unverified unless marked. Home PC facts were read on 2026-12-26, not since
-topic: loosening five rules that stop or narrow safe work (DECISIONS 2026-12-27), one draft PR each
-next: Ben's ruling on those five PRs. The other Tier 2 rows of `docs/SKILL_PROPOSALS_2026-12-07.md` and `docs/SKILL_PROPOSALS_2026-11-23.md` are held, because the skills they would extend are not loading
+updated: 2026-12-27 19:12 GMT, cloud project thread. Diagnoses are unverified unless marked. Home PC facts were read on 2026-12-26, not since
+topic: the Haiku trial is over, Sonnet and Opus only (DECISIONS 2026-12-27)
+next: confirm PRs #68 to #72 are live on the home PC. The other Tier 2 rows of `docs/SKILL_PROPOSALS_2026-12-07.md` and `docs/SKILL_PROPOSALS_2026-11-23.md` are held, because the skills they would extend are not loading
 branches: main
 ask: none (board declared dead 2026-11-09, DECISIONS 2026-11-09)
 
@@ -15,10 +15,11 @@ ask: none (board declared dead 2026-11-09, DECISIONS 2026-11-09)
 - 0286093 PR #49, the claude.ai connector source, README section and an `index` job step. Verified before the merge: `connector/test.mjs` passes on the merged tree; four checks green on the merge commit. The merge deploys nothing
 - 71849a4 PR #64, `delete-guard`, a hook that stops a wildcard or folder delete outside the project; 89e73bd PR #63, `live-state-first`: compare both copies of a document kept in two places (rebuilds #43, now closed)
 - 4e13668 PR #66, the `substantiate-outward-claims` row; e807b64 PR #67, `check-gate-warn` (warn-only), wired on the home PC and seen warning there on 2026-12-26
+- 6f71813 PR #68, f162609 PR #69, c16be9c PR #70, c35539d PR #71, 62e7d15 PR #72: the five loosened rules (`plan-first`, `handover`, `contract-review`, `commission-the-roster`, `confirm-before-push` with `push-gate`), merged 2026-12-27 on Ben's yes. Four checks green on 62e7d15
 
 ## In flight
 
-- the five draft PRs named in `next:`
+- the draft PR that retires the cheap tier from `commission-the-roster` and `committee-review`
 
 ## Deferred, with grep anchors
 
@@ -28,7 +29,7 @@ ask: none (board declared dead 2026-11-09, DECISIONS 2026-11-09)
 
 ## Verification outstanding
 
-- PR #62 is live on the home PC (library at 0b5bc00, clean tree). Not yet confirmed there: PRs #49, #63 and #64, due at the next 12:00 update
+- PR #62 is live on the home PC (library at 0b5bc00, clean tree). Not yet confirmed there: PRs #49, #63 and #64, due at the next 12:00 update. Merged but not confirmed live: PRs #68 to #72
 - The FIRE_LOG reading is done: 84 skill loads since 24 November, 36 of them `cross-agent-review`. Most skills in the unbuilt rows show a description and still never loaded; whether an occasion for them arose is unknown
 - The deployed connector: not reached from the cloud. PR #49 says it was built from d3f98d0, so later skill changes are not in it until someone runs `npm run deploy` in `connector/`
 - `hooks-windows` failed once on `main` at 9edef5b (`relay-cli-handback.test.mjs`) and passed on later runs; cause unknown
